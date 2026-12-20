@@ -44,3 +44,8 @@ Execute npm install, npm run check e npm run build. Para testar o fluxo completo
 - DATABASE_URL, chave OpenAI e chaves Stripe ficam apenas em ambiente server-side.
 - Histórias são exibidas com textContent, sem interpretar HTML retornado pela IA.
 - Os campos do prompt são limitados e as instruções do sistema restringem o conteúdo a histórias infantis adequadas.
+- Moderação de conteúdo em camadas (`api/_lib/moderation.js`): regras locais pt-BR/inglês na entrada e na saída (temas bloqueados e dados pessoais de criança) e endpoint de moderação da OpenAI como camada adicional. Tema bloqueado na entrada não consome cota; história reprovada na saída é regenerada uma vez com instrução reforçada e, persistindo a reprovação, a cota é devolvida e nada é salvo. Bloqueios são registrados só por etapa e categoria, sem o texto. Moderação reduz risco, não garante conteúdo perfeito — a supervisão de um responsável continua necessária.
+- O registro da história muda por faixa etária (2–4, 5–7 e 8–12 anos: vocabulário, extensão e temas).
+- Headers de segurança (CSP, nosniff, Referrer-Policy, anti-frame) definidos no `vercel.json`.
+
+Testes da moderação: `npm test` (node:test, sem framework adicional).
