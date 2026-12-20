@@ -1,0 +1,14 @@
+# Dependências e build
+node_modules/
+dist/
+.vite/
+
+# Ambiente e segredos — nunca versionar
+.env
+.env.*
+!.env.example
+.vercel/
+
+# Logs e sistema
+*.log
+.DS_Store

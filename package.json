@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
-    "check": "node --check src/main.js && node --check api/account.js && node --check api/generate-story.js && node --check api/create-checkout.js && node --check api/webhook.js && node --check api/_lib/neon-auth.js && node --check api/_lib/database.js"
+    "check": "node --check src/main.js && node --check api/account.js && node --check api/generate-story.js && node --check api/create-checkout.js && node --check api/webhook.js && node --check api/_lib/neon-auth.js && node --check api/_lib/database.js && node --check api/_lib/moderation.js && node --check tests/moderation.test.js",
+    "test": "node --test tests/moderation.test.js"
   },
   "dependencies": {
     "@neondatabase/auth": "^0.5.0-beta",
@@ -15,5 +16,6 @@
   },
   "devDependencies": {
     "vite": "^7.1.12"
-  }
+  },
+  "license": "MIT"
 }
